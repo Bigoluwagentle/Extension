@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+}
+
+:root {
+    --body-bg: linear-gradient(180deg, #040918 0%, #091540 100%);
+    --header-bg: hsl(226, 25%, 17%);
+    --theme-icon-bg: hsl(225, 23%, 24%);
+    --main-header-color: hsl(200, 60%, 99%);
+    --article-bg: hsl(226, 25%, 17%);
+    --article-title-color: hsl(200, 60%, 99%);
+    --descColor: hsl(217, 61%, 90%);
+}
+
+[theme=light] {
+    --body-bg: linear-gradient(180deg, #EBF2FC 0%, #EEF8F9 100%);
+    --header-bg: hsl(200, 60%, 99%);
+    --theme-icon-bg: hsl(0, 0%, 93%);
+    --main-header-color: hsl(227, 75%, 14%);
+    --article-bg: hsl(200, 60%, 99%);
+    --article-title-color: hsl(226, 25%, 17%);
+    --descColor: hsl(226, 11%, 37%);
+}
+.flex {
+    display: -webkit-flex;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body {
+    background: var(--body-bg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    /* height: 100vh; */
+}
+
+/* Header */
+header {
+    width: 85%;
+    margin: 20px auto;
+    background-color: var(--header-bg);
+    padding: 10px;
+    border-radius: 12px;
+}
+header #logo {
+    width: 130px;
+}
+
+header > img {
+    width: 35px;
+    background-color: var(--theme-icon-bg);
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Main */
+main {
+    width: 85%;
+    margin: 20px auto;
+}
+
+main #main-header {
+    color: var(--main-header-color);
+}
+
+#main-header button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: none;
+    margin-left: 10px;
+    cursor: pointer;
+    color: var(--main-header-color);
+    background-color: var(--theme-icon-bg);
+}
+
+#main-header button.active {
+    background-color: hsl(3, 71%, 56%);
+    color: var(--header-bg);
+}
+
+section.flex.extensions-container {
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+section.extensions-container article {
+    width: 32.5%;
+    background-color: var(--article-bg);
+    margin: 5px 0px;
+    border-radius: 10px;
+    padding: 20px;
+    border: 1px solid hsl(226, 11%, 37%);
+}
+
+.extensions-container article > div:first-child.flex {
+    margin-bottom: 40px;
+    align-items: flex-start;
+}
+
+.extensions-container article > div:first-child > img {
+    width: 50px;
+}
+.extensions-container article > div:first-child > div {
+    margin-left: 15px;
+}
+.extensions-container article > div:first-child h3 {
+    color: var(--article-title-color);
+    font-size: 1rem;
+}
+.extensions-container article > div:first-child p {
+    color: var(--descColor);
+    font-size: 0.8rem;
+}
+
+.extensions-container article > div:last-child button {
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: var(--article-title-color);
+    border: 1px solid hsl(217, 61%, 90%);
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.extensions-container article > div:last-child button:hover {
+    color: #fff;
+    background-color: hsl(3, 77%, 44%);
+}
+
+article .state-switch {
+    display: inline-block;
+    background-color: hsl(0, 0%, 78%);
+    position: relative;
+    width: 35px;
+    height: 16px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+article .state-switch.active {
+    background-color: hsl(3, 77%, 44%);
+}
+
+article .state-switch span {
+    display: inline-block;
+    position: absolute;
+    background-color: hsl(200, 60%, 99%);
+    border-radius: 50%;
+    height: 14px;
+    width: 14px;
+    left: 2px;
+    top: 1px;
+    /* transition: ; */
+}
+
+article .state-switch.active span {
+    right: 2px;
+    left: unset;
+}
+
+@media screen and (max-width: 800px) {
+    section.extensions-container article {
+        width: 48%;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    header, main {
+        width: 95%;
+    }
+    section.extensions-container article {
+        width: 100%;
+    }
+    main #main-header.flex {
+        flex-direction: column;
+        text-align: center;
+    }
+    main #main-header.flex h1 {
+        margin-bottom: 10px;
+    }
+}
+
